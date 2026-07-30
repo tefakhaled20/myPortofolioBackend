@@ -7,29 +7,7 @@ import rateLimit from 'express-rate-limit'
 dotenv.config()
 
 const app = express()
-
-const allowedOrigins = [
-    process.env.CLIENT_URL,
-    'http://localhost:5173',
-    'http://localhost:3000',
-].filter(Boolean)
-
-const corsOptions = {
-    origin: (origin, callback) => {
-        // Allow requests with no origin (e.g. curl, Postman)
-        if (!origin || allowedOrigins.includes(origin)) {
-            callback(null, true)
-        } else {
-            callback(new Error(`CORS: origin ${origin} not allowed`))
-        }
-    },
-    methods: ['GET', 'POST', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
-    credentials: true,
-}
-
-app.use(cors(corsOptions))
-app.options('*', cors(corsOptions)) // handle preflight for all routes
+app.use(cors({ origin: process.env.CLIENT_URL }))
 app.use(express.json())
 
 const contactLimiter = rateLimit({
