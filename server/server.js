@@ -7,7 +7,7 @@ import rateLimit from 'express-rate-limit'
 dotenv.config()
 
 const app = express()
-app.use(cors({ origin: process.env.CLIENT_URL }))
+app.use(cors({ origin:'https://my-portofolio-rose-iota.vercel.app' }))
 app.use(express.json())
 
 const contactLimiter = rateLimit({
